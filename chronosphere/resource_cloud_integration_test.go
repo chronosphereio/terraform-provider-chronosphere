@@ -70,6 +70,32 @@ func TestCloudIntegrationOmittedStatePlansClean(t *testing.T) {
 	assert.True(t, diff == nil || diff.Attributes["state"] == nil, "omitted state should not plan a change")
 }
 
+// The API drops an empty list from provider_config, so a config that carries
+// one must not plan a change against the stored config that lacks it.
+func TestCloudIntegrationEmptyListInProviderConfigPlansClean(t *testing.T) {
+	raw := map[string]any{
+		"name":            "cloudflare metrics",
+		"provider_type":   "cloudflare",
+		"provider_config": `{"zone_names":[]}`,
+	}
+	d := schema.TestResourceDataRaw(t, tfschema.CloudIntegration, raw)
+	d.SetId("cloudflare-metrics")
+	server := &intschema.CloudIntegration{
+		Name:           "cloudflare metrics",
+		Slug:           "cloudflare-metrics",
+		State:          "ENABLED",
+		ProviderType:   "cloudflare",
+		ProviderConfig: `{}`,
+	}
+	require.False(t, server.ToResourceData(d).HasError())
+
+	r := &schema.Resource{Schema: tfschema.CloudIntegration}
+	diff, err := r.Diff(context.Background(), d.State(), terraform.NewResourceConfigRaw(raw), nil)
+	require.NoError(t, err)
+
+	assert.True(t, diff == nil || diff.Attributes["provider_config"] == nil, "empty list should not plan a change")
+}
+
 // The Hub exports a form with no state as an API model with an empty state.
 func TestCloudIntegrationExportLeavesOutUnsetState(t *testing.T) {
 	ci, err := CloudIntegrationFromModel(&models.Configv1CloudIntegration{
