@@ -7,6 +7,9 @@ Added:
   holds the ClickHouse Cloud API key that a `chronosphere_cloud_integration`
   with `provider_type = "clickhouse_cloud"` references through
   `external_connection_slug`.
+* Add the `chronosphere_circleci_external_connection` resource, which holds
+  the CircleCI API token that a `chronosphere_cloud_integration` with
+  `provider_type = "circleci"` references through `external_connection_slug`.
 
 ## v1.41.0
 
