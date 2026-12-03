@@ -19,6 +19,12 @@ import (
 // swagger:model configv1ExternalConnection
 type Configv1ExternalConnection struct {
 
+	// anthropic
+	Anthropic *ExternalConnectionAnthropicConfig `json:"anthropic,omitempty"`
+
+	// blazemeter
+	Blazemeter *ExternalConnectionBlazemeterConfig `json:"blazemeter,omitempty"`
+
 	// blazemeter api monitoring
 	BlazemeterAPIMonitoring *ExternalConnectionBlazemeterAPIMonitoringConfig `json:"blazemeter_api_monitoring,omitempty"`
 
@@ -38,6 +44,9 @@ type Configv1ExternalConnection struct {
 
 	// datadog
 	Datadog *ExternalConnectionDatadogConfig `json:"datadog,omitempty"`
+
+	// fivetran
+	Fivetran *ExternalConnectionFivetranConfig `json:"fivetran,omitempty"`
 
 	// mongodb atlas
 	MongodbAtlas *ExternalConnectionMongoDbAtlasConfig `json:"mongodb_atlas,omitempty"`
@@ -82,6 +91,14 @@ type Configv1ExternalConnection struct {
 func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.validateAnthropic(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateBlazemeter(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateBlazemeterAPIMonitoring(formats); err != nil {
 		res = append(res, err)
 	}
@@ -103,6 +120,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateDatadog(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateFivetran(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -149,6 +170,44 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateAnthropic(formats strfmt.Registry) error {
+	if swag.IsZero(m.Anthropic) { // not required
+		return nil
+	}
+
+	if m.Anthropic != nil {
+		if err := m.Anthropic.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("anthropic")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("anthropic")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateBlazemeter(formats strfmt.Registry) error {
+	if swag.IsZero(m.Blazemeter) { // not required
+		return nil
+	}
+
+	if m.Blazemeter != nil {
+		if err := m.Blazemeter.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("blazemeter")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("blazemeter")
+			}
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -251,6 +310,25 @@ func (m *Configv1ExternalConnection) validateDatadog(formats strfmt.Registry) er
 				return ve.ValidateName("datadog")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("datadog")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateFivetran(formats strfmt.Registry) error {
+	if swag.IsZero(m.Fivetran) { // not required
+		return nil
+	}
+
+	if m.Fivetran != nil {
+		if err := m.Fivetran.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fivetran")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fivetran")
 			}
 			return err
 		}
@@ -446,6 +524,14 @@ func (m *Configv1ExternalConnection) validateXcorSlackApp(formats strfmt.Registr
 func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.contextValidateAnthropic(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateBlazemeter(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateBlazemeterAPIMonitoring(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -467,6 +553,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateDatadog(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateFivetran(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -513,6 +603,38 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateAnthropic(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Anthropic != nil {
+		if err := m.Anthropic.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("anthropic")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("anthropic")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateBlazemeter(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Blazemeter != nil {
+		if err := m.Blazemeter.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("blazemeter")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("blazemeter")
+			}
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -597,6 +719,22 @@ func (m *Configv1ExternalConnection) contextValidateDatadog(ctx context.Context,
 				return ve.ValidateName("datadog")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("datadog")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateFivetran(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Fivetran != nil {
+		if err := m.Fivetran.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fivetran")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fivetran")
 			}
 			return err
 		}
