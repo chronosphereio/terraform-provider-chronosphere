@@ -15,8 +15,6 @@
 package chronosphere
 
 import (
-	"context"
-
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"go.uber.org/atomic"
 
@@ -38,8 +36,6 @@ func resourceSlackExternalConnection() *schema.Resource {
 		generatedExternalConnection{},
 	)
 
-	validateDryRun := r.ValidateDryRun(&SlackExternalConnectionDryRunCount)
-
 	return &schema.Resource{
 		CreateContext: r.CreateContext,
 		ReadContext:   r.ReadContext,
@@ -48,15 +44,8 @@ func resourceSlackExternalConnection() *schema.Resource {
 		Description: "Slack bot token that notification policies post with. A `chronosphere_notification_policy` route's `destination` " +
 			"`slack` block references the connection by `external_connection_slug` and names the `channels` to post to. " +
 			"For delivery through a Slack incoming webhook, use `chronosphere_slack_alert_notifier` instead.",
-		Schema: tfschema.SlackExternalConnection,
-		CustomizeDiff: func(ctx context.Context, diff *schema.ResourceDiff, meta any) error {
-			// The API rejects a connection without a token, so a token produced by
-			// another resource in the same apply cannot be validated at plan time.
-			if !diff.NewValueKnown("token") {
-				return nil
-			}
-			return validateDryRun(ctx, diff, meta)
-		},
+		Schema:        tfschema.SlackExternalConnection,
+		CustomizeDiff: r.ValidateDryRun(&SlackExternalConnectionDryRunCount),
 		Importer: &schema.ResourceImporter{
 			StateContext: schema.ImportStatePassthroughContext,
 		},

@@ -37,9 +37,6 @@ Fixed:
   its bot token through the Slack Web API, and `api_url` only overrides that
   API's base URL. The example now sets a token and routes a notification policy
   to it.
-* `chronosphere_slack_external_connection` no longer fails `terraform plan`
-  when `token` comes from a resource created in the same apply. The dry run is
-  skipped until the token is known.
 
 ## v1.40.0
 
