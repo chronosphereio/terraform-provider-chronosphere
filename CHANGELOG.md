@@ -13,6 +13,9 @@ Added:
 * Add the `chronosphere_sendgrid_external_connection` resource, which holds
   the SendGrid API key that a `chronosphere_cloud_integration` with
   `provider_type = "sendgrid"` references through `external_connection_slug`.
+* Add the `chronosphere_blazemeter_external_connection` resource, which holds
+  the BlazeMeter API key that a `chronosphere_cloud_integration` with
+  `provider_type = "blazemeter"` references through `external_connection_slug`.
 
 Fixed:
 * Correct the `chronosphere_slack_external_connection` documentation. It
