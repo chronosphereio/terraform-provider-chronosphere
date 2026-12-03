@@ -470,6 +470,12 @@ var Resources = mustValidate([]Resource{
 		Schema: tfschema.BlazemeterExternalConnection,
 	},
 	{
+		Name:   "salesforce_external_connection",
+		Entity: "ExternalConnection",
+		API:    V1,
+		Schema: tfschema.SalesforceExternalConnection,
+	},
+	{
 		Name:   "command_center_group",
 		Entity: "CommandCenterGroup",
 		API:    V1,
