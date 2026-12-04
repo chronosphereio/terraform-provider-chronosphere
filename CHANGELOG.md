@@ -11,6 +11,13 @@ Added:
   the CircleCI API token that a `chronosphere_cloud_integration` with
   `provider_type = "circleci"` references through `external_connection_slug`.
 
+Fixed:
+* Correct the `chronosphere_slack_external_connection` documentation. It
+  described `api_url` as an incoming webhook URL, but a Slack connection posts
+  with its bot token through the Slack Web API, and `api_url` only overrides
+  that API's base URL. It also did not say that the API requires `token`.
+  The example now sets a token and routes a notification policy to it.
+
 ## v1.41.0
 
 Added:
