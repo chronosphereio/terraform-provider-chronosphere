@@ -39,9 +39,10 @@ var SlackExternalConnection = map[string]*schema.Schema{
 	},
 	"token": {
 		Type:      schema.TypeString,
-		Required:  true,
+		Optional:  true,
 		Sensitive: true,
-		Description: "Slack bot token, such as `xoxb-...`, used to post messages with `chat.postMessage`. The bot " +
+		Description: "Slack bot token, such as `xoxb-...`, used to post messages with `chat.postMessage`. The API " +
+			"requires it, so a plan without it fails dry-run validation. The bot " +
 			"needs the `chat:write` scope and must be a member of each channel it posts to, except a public " +
 			"channel when it also has `chat:write.public`. The API never returns the token, so a token changed " +
 			"outside Terraform is not detected, and an imported connection plans one update to set it.",

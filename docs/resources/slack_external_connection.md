@@ -49,12 +49,12 @@ resource "chronosphere_notification_policy" "platform" {
 ### Required
 
 - `name` (String) Display name of the external connection.
-- `token` (String, Sensitive) Slack bot token, such as `xoxb-...`, used to post messages with `chat.postMessage`. The bot needs the `chat:write` scope and must be a member of each channel it posts to, except a public channel when it also has `chat:write.public`. The API never returns the token, so a token changed outside Terraform is not detected, and an imported connection plans one update to set it.
 
 ### Optional
 
 - `api_url` (String) Base URL of the Slack Web API that messages are posted to, with `/chat.postMessage` appended unless the URL already ends with it. Defaults to `https://slack.com/api`; set it only for another Slack host, such as `https://slack-gov.com/api`, or a proxy. This is not an incoming webhook URL: to post through a webhook, use `chronosphere_slack_alert_notifier`.
 - `slug` (String) Stable identifier for the connection. Generated from `name` if omitted. Immutable after creation.
+- `token` (String, Sensitive) Slack bot token, such as `xoxb-...`, used to post messages with `chat.postMessage`. The API requires it, so a plan without it fails dry-run validation. The bot needs the `chat:write` scope and must be a member of each channel it posts to, except a public channel when it also has `chat:write.public`. The API never returns the token, so a token changed outside Terraform is not detected, and an imported connection plans one update to set it.
 
 ### Read-Only
 
