@@ -440,6 +440,12 @@ var Resources = mustValidate([]Resource{
 		Schema: tfschema.CloudflareExternalConnection,
 	},
 	{
+		Name:   "sendgrid_external_connection",
+		Entity: "ExternalConnection",
+		API:    V1,
+		Schema: tfschema.SendgridExternalConnection,
+	},
+	{
 		Name:   "blazemeter_api_monitoring_external_connection",
 		Entity: "ExternalConnection",
 		API:    V1,

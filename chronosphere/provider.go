@@ -81,6 +81,7 @@ func Provider() *schema.Provider {
 		"chronosphere_victorops_external_connection":                 resourceVictoropsExternalConnection(),
 		"chronosphere_opsgenie_external_connection":                  resourceOpsgenieExternalConnection(),
 		"chronosphere_cloudflare_external_connection":                resourceCloudflareExternalConnection(),
+		"chronosphere_sendgrid_external_connection":                  resourceSendgridExternalConnection(),
 		"chronosphere_blazemeter_api_monitoring_external_connection": resourceBlazemeterApiMonitoringExternalConnection(),
 		"chronosphere_clickhouse_cloud_external_connection":          resourceClickhouseCloudExternalConnection(),
 		"chronosphere_circleci_external_connection":                  resourceCircleciExternalConnection(),

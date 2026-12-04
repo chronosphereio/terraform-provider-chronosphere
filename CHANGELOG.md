@@ -10,6 +10,9 @@ Added:
 * Add the `chronosphere_circleci_external_connection` resource, which holds
   the CircleCI API token that a `chronosphere_cloud_integration` with
   `provider_type = "circleci"` references through `external_connection_slug`.
+* Add the `chronosphere_sendgrid_external_connection` resource, which holds
+  the SendGrid API key that a `chronosphere_cloud_integration` with
+  `provider_type = "sendgrid"` references through `external_connection_slug`.
 
 Fixed:
 * Correct the `chronosphere_slack_external_connection` documentation. It
