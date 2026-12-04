@@ -76,7 +76,8 @@ var CloudIntegration = map[string]*schema.Schema{
 
 // JSONCloudIntegrationProviderConfigDiffSuppress returns true if the diff
 // between the old and new provider config JSON values should be suppressed,
-// i.e. the deserialized objects are equal.
+// i.e. the deserialized objects are equal once the values the API does not
+// store are left out of both.
 func JSONCloudIntegrationProviderConfigDiffSuppress(_, old, new string, _ *schema.ResourceData) bool {
 	if old == new {
 		return true
@@ -96,7 +97,46 @@ func JSONCloudIntegrationProviderConfigDiffSuppress(_, old, new string, _ *schem
 		return false
 	}
 
+	// The API holds the config as a proto3 message, which keeps no zero
+	// value: null, an empty list, an empty string, false and 0 all read back
+	// as a missing key. An empty object is a set message and does come back.
+	removeUnstoredValues(oldConfig)
+	removeUnstoredValues(newConfig)
+
 	return reflect.DeepEqual(oldConfig, newConfig)
+}
+
+func removeUnstoredValues(obj map[string]any) {
+	for k, v := range obj {
+		switch v := v.(type) {
+		case nil:
+			delete(obj, k)
+		case string:
+			if v == "" {
+				delete(obj, k)
+			}
+		case bool:
+			if !v {
+				delete(obj, k)
+			}
+		case float64:
+			if v == 0 {
+				delete(obj, k)
+			}
+		case []any:
+			if len(v) == 0 {
+				delete(obj, k)
+				continue
+			}
+			for _, elem := range v {
+				if nested, ok := elem.(map[string]any); ok {
+					removeUnstoredValues(nested)
+				}
+			}
+		case map[string]any:
+			removeUnstoredValues(v)
+		}
+	}
 }
 
 // ValidateCloudIntegrationProviderConfig is a SchemaValidateFunc which tests

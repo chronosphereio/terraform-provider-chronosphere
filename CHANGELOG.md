@@ -22,6 +22,11 @@ Fixed:
   destination back as empty and sent `destinations: [{}]`, which the API
   rejects. The provider now builds against a terraform-plugin-sdk fork that
   reads lists nested in set elements correctly during plan.
+* `provider_config` on `chronosphere_cloud_integration` no longer plans a change
+  on every run when it holds a value the API does not store, such as the empty
+  list in `jsonencode({ zone_names = [] })`. An empty list, `null`, an empty
+  string, `false` and `0` all read back as a missing key, and the two are now
+  compared as equal.
 
 ## v1.41.0
 
