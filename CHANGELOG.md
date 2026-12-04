@@ -17,6 +17,11 @@ Fixed:
   with its bot token through the Slack Web API, and `api_url` only overrides
   that API's base URL. It also did not say that the API requires `token`.
   The example now sets a token and routes a notification policy to it.
+* Fix `terraform plan` failing for a `chronosphere_notification_policy` whose
+  `route` has a `destination` block. The plan-time dry run read the
+  destination back as empty and sent `destinations: [{}]`, which the API
+  rejects. The provider now builds against a terraform-plugin-sdk fork that
+  reads lists nested in set elements correctly during plan.
 
 ## v1.41.0
 
