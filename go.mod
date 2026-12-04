@@ -85,4 +85,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/hashicorp/terraform-plugin-sdk/v2 v2.40.1 => github.com/chronosphereio/terraform-plugin-sdk/v2 v2.0.0-20260608204921-f87612bc3670
+replace github.com/hashicorp/terraform-plugin-sdk/v2 v2.40.1 => github.com/chronosphereio/terraform-plugin-sdk/v2 v2.0.0-20261203004345-8815a251fc98
