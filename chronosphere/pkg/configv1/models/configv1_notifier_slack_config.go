@@ -22,14 +22,15 @@ type Configv1NotifierSlackConfig struct {
 	// actions
 	Actions []*NotifierSlackConfigAction `json:"actions"`
 
-	// Your Slack webhook API URL. Required if including a `slack` object in
-	// your request body.
+	// Your Slack incoming webhook URL. Required if including a `slack` object
+	// in your request body.
 	APIURL string `json:"api_url,omitempty"`
 
 	// callback id
 	CallbackID string `json:"callback_id,omitempty"`
 
-	// The channel to send notifications to.
+	// The Slack channel to send notifications to. The Cortex XCOR UI shows it
+	// as the notifier's destination.
 	Channel string `json:"channel,omitempty"`
 
 	// color
@@ -80,7 +81,8 @@ type Configv1NotifierSlackConfig struct {
 	// title link
 	TitleLink string `json:"title_link,omitempty"`
 
-	// The user to send notifications to.
+	// Legacy incoming webhooks integration only: The Slack username to send
+	// notifications as.
 	Username string `json:"username,omitempty"`
 }
 

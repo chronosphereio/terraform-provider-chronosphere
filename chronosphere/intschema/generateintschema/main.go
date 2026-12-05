@@ -106,6 +106,7 @@ var fieldIsTFID = map[string]bool{
 	"client_id":   false,
 	"tenant_id":   false,
 	"key_id":      false,
+	"api_key_id":  false,
 }
 
 var fieldAddFile = map[string]bool{
