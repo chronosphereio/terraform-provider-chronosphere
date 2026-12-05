@@ -20,6 +20,9 @@ Added:
   the Salesforce External Client App credentials that a
   `chronosphere_cloud_integration` with `provider_type = "salesforce"`
   references through `external_connection_slug`.
+* Add the `chronosphere_fivetran_external_connection` resource, which holds
+  the Fivetran System key that a `chronosphere_cloud_integration` with
+  `provider_type = "fivetran"` references through `external_connection_slug`.
 
 Fixed:
 * Correct the `chronosphere_slack_external_connection` documentation. It
