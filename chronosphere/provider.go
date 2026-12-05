@@ -86,6 +86,7 @@ func Provider() *schema.Provider {
 		"chronosphere_clickhouse_cloud_external_connection":          resourceClickhouseCloudExternalConnection(),
 		"chronosphere_circleci_external_connection":                  resourceCircleciExternalConnection(),
 		"chronosphere_blazemeter_external_connection":                resourceBlazemeterExternalConnection(),
+		"chronosphere_salesforce_external_connection":                resourceSalesforceExternalConnection(),
 		"chronosphere_command_center_group":                          resourceCommandCenterGroup(),
 		"chronosphere_metric_name_active_series_limit":               resourceMetricNameActiveSeriesLimit(),
 		"chronosphere_metric_name_default_active_series_limit":       resourceMetricNameDefaultActiveSeriesLimit(),
