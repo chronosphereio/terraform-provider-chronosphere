@@ -29,6 +29,10 @@ Added:
 * Add the `chronosphere_apollo_external_connection` resource, which holds the
   Apollo GraphOS graph API key that a `chronosphere_cloud_integration` with
   `provider_type = "apollo"` references through `external_connection_slug`.
+* Add the `chronosphere_confluent_cloud_external_connection` resource, which
+  holds the Confluent Cloud API key that a `chronosphere_cloud_integration`
+  with `provider_type = "confluent_cloud"` references through
+  `external_connection_slug`.
 
 Fixed:
 * Correct the `chronosphere_slack_external_connection` documentation. It
