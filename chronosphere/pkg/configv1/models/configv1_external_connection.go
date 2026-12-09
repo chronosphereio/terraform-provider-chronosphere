@@ -22,6 +22,9 @@ type Configv1ExternalConnection struct {
 	// anthropic
 	Anthropic *ExternalConnectionAnthropicConfig `json:"anthropic,omitempty"`
 
+	// apollo
+	Apollo *ExternalConnectionApolloConfig `json:"apollo,omitempty"`
+
 	// blazemeter
 	Blazemeter *ExternalConnectionBlazemeterConfig `json:"blazemeter,omitempty"`
 
@@ -36,6 +39,9 @@ type Configv1ExternalConnection struct {
 
 	// cloudflare
 	Cloudflare *ExternalConnectionCloudflareConfig `json:"cloudflare,omitempty"`
+
+	// confluent cloud
+	ConfluentCloud *ExternalConnectionConfluentCloudConfig `json:"confluent_cloud,omitempty"`
 
 	// Timestamp of when the ExternalConnection was created. Cannot be set by clients.
 	// Read Only: true
@@ -66,6 +72,9 @@ type Configv1ExternalConnection struct {
 	// sendgrid
 	Sendgrid *ExternalConnectionSendgridConfig `json:"sendgrid,omitempty"`
 
+	// servicenow
+	Servicenow *ExternalConnectionServiceNowConfig `json:"servicenow,omitempty"`
+
 	// slack
 	Slack *Configv1ExternalConnectionSlackConfig `json:"slack,omitempty"`
 
@@ -76,6 +85,9 @@ type Configv1ExternalConnection struct {
 	// Read Only: true
 	// Format: date-time
 	UpdatedAt strfmt.DateTime `json:"updated_at,omitempty"`
+
+	// vercel
+	Vercel *ExternalConnectionVercelConfig `json:"vercel,omitempty"`
 
 	// victor ops
 	VictorOps *Configv1ExternalConnectionVictorOpsConfig `json:"victor_ops,omitempty"`
@@ -92,6 +104,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.validateAnthropic(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateApollo(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -112,6 +128,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateCloudflare(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateConfluentCloud(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -147,11 +167,19 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 		res = append(res, err)
 	}
 
+	if err := m.validateServicenow(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateSlack(formats); err != nil {
 		res = append(res, err)
 	}
 
 	if err := m.validateUpdatedAt(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateVercel(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -184,6 +212,25 @@ func (m *Configv1ExternalConnection) validateAnthropic(formats strfmt.Registry) 
 				return ve.ValidateName("anthropic")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("anthropic")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateApollo(formats strfmt.Registry) error {
+	if swag.IsZero(m.Apollo) { // not required
+		return nil
+	}
+
+	if m.Apollo != nil {
+		if err := m.Apollo.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("apollo")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("apollo")
 			}
 			return err
 		}
@@ -279,6 +326,25 @@ func (m *Configv1ExternalConnection) validateCloudflare(formats strfmt.Registry)
 				return ve.ValidateName("cloudflare")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("cloudflare")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateConfluentCloud(formats strfmt.Registry) error {
+	if swag.IsZero(m.ConfluentCloud) { // not required
+		return nil
+	}
+
+	if m.ConfluentCloud != nil {
+		if err := m.ConfluentCloud.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("confluent_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("confluent_cloud")
 			}
 			return err
 		}
@@ -432,6 +498,25 @@ func (m *Configv1ExternalConnection) validateSendgrid(formats strfmt.Registry) e
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateServicenow(formats strfmt.Registry) error {
+	if swag.IsZero(m.Servicenow) { // not required
+		return nil
+	}
+
+	if m.Servicenow != nil {
+		if err := m.Servicenow.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("servicenow")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("servicenow")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *Configv1ExternalConnection) validateSlack(formats strfmt.Registry) error {
 	if swag.IsZero(m.Slack) { // not required
 		return nil
@@ -458,6 +543,25 @@ func (m *Configv1ExternalConnection) validateUpdatedAt(formats strfmt.Registry) 
 
 	if err := validate.FormatOf("updated_at", "body", "date-time", m.UpdatedAt.String(), formats); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateVercel(formats strfmt.Registry) error {
+	if swag.IsZero(m.Vercel) { // not required
+		return nil
+	}
+
+	if m.Vercel != nil {
+		if err := m.Vercel.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("vercel")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("vercel")
+			}
+			return err
+		}
 	}
 
 	return nil
@@ -528,6 +632,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateApollo(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateBlazemeter(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -545,6 +653,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateCloudflare(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateConfluentCloud(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -580,11 +692,19 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateServicenow(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateSlack(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
 	if err := m.contextValidateUpdatedAt(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateVercel(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -614,6 +734,22 @@ func (m *Configv1ExternalConnection) contextValidateAnthropic(ctx context.Contex
 				return ve.ValidateName("anthropic")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("anthropic")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateApollo(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Apollo != nil {
+		if err := m.Apollo.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("apollo")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("apollo")
 			}
 			return err
 		}
@@ -694,6 +830,22 @@ func (m *Configv1ExternalConnection) contextValidateCloudflare(ctx context.Conte
 				return ve.ValidateName("cloudflare")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("cloudflare")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateConfluentCloud(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.ConfluentCloud != nil {
+		if err := m.ConfluentCloud.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("confluent_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("confluent_cloud")
 			}
 			return err
 		}
@@ -823,6 +975,22 @@ func (m *Configv1ExternalConnection) contextValidateSendgrid(ctx context.Context
 	return nil
 }
 
+func (m *Configv1ExternalConnection) contextValidateServicenow(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Servicenow != nil {
+		if err := m.Servicenow.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("servicenow")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("servicenow")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *Configv1ExternalConnection) contextValidateSlack(ctx context.Context, formats strfmt.Registry) error {
 
 	if m.Slack != nil {
@@ -843,6 +1011,22 @@ func (m *Configv1ExternalConnection) contextValidateUpdatedAt(ctx context.Contex
 
 	if err := validate.ReadOnly(ctx, "updated_at", "body", strfmt.DateTime(m.UpdatedAt)); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateVercel(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Vercel != nil {
+		if err := m.Vercel.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("vercel")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("vercel")
+			}
+			return err
+		}
 	}
 
 	return nil
