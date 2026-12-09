@@ -21,6 +21,9 @@ Added:
   GitHub personal access token that a `chronosphere_cloud_integration` with
   `provider_type = "github_copilot"` references through
   `external_connection_slug`.
+* Add the `chronosphere_anthropic_external_connection` resource, which holds
+  the Anthropic Admin API key that a `chronosphere_cloud_integration` with
+  `provider_type = "anthropic"` references through `external_connection_slug`.
 
 ## v1.42.0
 
