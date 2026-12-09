@@ -2,6 +2,8 @@
 
 ## UNRELEASED
 
+## v1.42.0
+
 Added:
 * Add the `chronosphere_clickhouse_cloud_external_connection` resource, which
   holds the ClickHouse Cloud API key that a `chronosphere_cloud_integration`
