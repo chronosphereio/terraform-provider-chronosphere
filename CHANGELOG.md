@@ -13,6 +13,10 @@ Added:
   holds the Confluent Cloud API key that a `chronosphere_cloud_integration`
   with `provider_type = "confluent_cloud"` references through
   `external_connection_slug`.
+* Add the `chronosphere_servicenow_external_connection` resource, which holds
+  the ServiceNow OAuth client that a `chronosphere_cloud_integration` with
+  `provider_type = "servicenow"` references through
+  `external_connection_slug`.
 
 ## v1.42.0
 
