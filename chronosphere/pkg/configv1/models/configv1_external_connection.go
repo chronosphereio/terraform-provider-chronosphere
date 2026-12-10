@@ -54,6 +54,9 @@ type Configv1ExternalConnection struct {
 	// fivetran
 	Fivetran *ExternalConnectionFivetranConfig `json:"fivetran,omitempty"`
 
+	// github
+	Github *ExternalConnectionGithubConfig `json:"github,omitempty"`
+
 	// mongodb atlas
 	MongodbAtlas *ExternalConnectionMongoDbAtlasConfig `json:"mongodb_atlas,omitempty"`
 
@@ -144,6 +147,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateFivetran(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateGithub(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -395,6 +402,25 @@ func (m *Configv1ExternalConnection) validateFivetran(formats strfmt.Registry) e
 				return ve.ValidateName("fivetran")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("fivetran")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateGithub(formats strfmt.Registry) error {
+	if swag.IsZero(m.Github) { // not required
+		return nil
+	}
+
+	if m.Github != nil {
+		if err := m.Github.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("github")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("github")
 			}
 			return err
 		}
@@ -672,6 +698,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateGithub(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateMongodbAtlas(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -887,6 +917,22 @@ func (m *Configv1ExternalConnection) contextValidateFivetran(ctx context.Context
 				return ve.ValidateName("fivetran")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("fivetran")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateGithub(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Github != nil {
+		if err := m.Github.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("github")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("github")
 			}
 			return err
 		}
