@@ -512,6 +512,12 @@ var Resources = mustValidate([]Resource{
 		Schema: tfschema.GithubExternalConnection,
 	},
 	{
+		Name:   "anthropic_external_connection",
+		Entity: "ExternalConnection",
+		API:    V1,
+		Schema: tfschema.AnthropicExternalConnection,
+	},
+	{
 		Name:   "command_center_group",
 		Entity: "CommandCenterGroup",
 		API:    V1,
