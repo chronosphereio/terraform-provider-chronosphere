@@ -17,6 +17,10 @@ Added:
   the ServiceNow OAuth client that a `chronosphere_cloud_integration` with
   `provider_type = "servicenow"` references through
   `external_connection_slug`.
+* Add the `chronosphere_github_external_connection` resource, which holds the
+  GitHub personal access token that a `chronosphere_cloud_integration` with
+  `provider_type = "github_copilot"` references through
+  `external_connection_slug`.
 
 ## v1.42.0
 
