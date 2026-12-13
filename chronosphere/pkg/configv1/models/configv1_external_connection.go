@@ -87,6 +87,9 @@ type Configv1ExternalConnection struct {
 	// The unique identifier of the ExternalConnection. If a `slug` isn't provided, one is generated based on the `name` field. You can't modify this field after the ExternalConnection is created.
 	Slug string `json:"slug,omitempty"`
 
+	// temporal cloud
+	TemporalCloud *ExternalConnectionTemporalCloudConfig `json:"temporal_cloud,omitempty"`
+
 	// Timestamp of when the ExternalConnection was last updated. Cannot be set by clients.
 	// Read Only: true
 	// Format: date-time
@@ -186,6 +189,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateSlack(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateTemporalCloud(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -588,6 +595,25 @@ func (m *Configv1ExternalConnection) validateSlack(formats strfmt.Registry) erro
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateTemporalCloud(formats strfmt.Registry) error {
+	if swag.IsZero(m.TemporalCloud) { // not required
+		return nil
+	}
+
+	if m.TemporalCloud != nil {
+		if err := m.TemporalCloud.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("temporal_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("temporal_cloud")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *Configv1ExternalConnection) validateUpdatedAt(formats strfmt.Registry) error {
 	if swag.IsZero(m.UpdatedAt) { // not required
 		return nil
@@ -757,6 +783,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateSlack(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateTemporalCloud(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1091,6 +1121,22 @@ func (m *Configv1ExternalConnection) contextValidateSlack(ctx context.Context, f
 				return ve.ValidateName("slack")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("slack")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateTemporalCloud(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.TemporalCloud != nil {
+		if err := m.TemporalCloud.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("temporal_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("temporal_cloud")
 			}
 			return err
 		}

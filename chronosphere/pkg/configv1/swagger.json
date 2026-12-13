@@ -1245,6 +1245,15 @@
       },
       "type": "object"
     },
+    "ExternalConnectionTemporalCloudConfig": {
+      "properties": {
+        "api_key": {
+          "description": "A Temporal Cloud API key, sent as a bearer token. It reads what its\nidentity can: metrics need a Service Account with the Metrics Read-Only\nrole, and audit logs need the Global Administrator or Account Owner\nrole. This field is write-only: reads return `**REDACTED**`, and writing\nthat sentinel value back preserves the stored secret.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ExternalConnectionVercelConfig": {
       "properties": {
         "access_token": {
@@ -4923,6 +4932,9 @@
         },
         "gitlab": {
           "$ref": "#/definitions/ExternalConnectionGitlabConfig"
+        },
+        "temporal_cloud": {
+          "$ref": "#/definitions/ExternalConnectionTemporalCloudConfig"
         }
       },
       "type": "object"
