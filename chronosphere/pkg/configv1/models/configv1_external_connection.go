@@ -51,6 +51,9 @@ type Configv1ExternalConnection struct {
 	// datadog
 	Datadog *ExternalConnectionDatadogConfig `json:"datadog,omitempty"`
 
+	// fastly
+	Fastly *ExternalConnectionFastlyConfig `json:"fastly,omitempty"`
+
 	// fivetran
 	Fivetran *ExternalConnectionFivetranConfig `json:"fivetran,omitempty"`
 
@@ -149,6 +152,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateDatadog(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateFastly(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -397,6 +404,25 @@ func (m *Configv1ExternalConnection) validateDatadog(formats strfmt.Registry) er
 				return ve.ValidateName("datadog")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("datadog")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateFastly(formats strfmt.Registry) error {
+	if swag.IsZero(m.Fastly) { // not required
+		return nil
+	}
+
+	if m.Fastly != nil {
+		if err := m.Fastly.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fastly")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fastly")
 			}
 			return err
 		}
@@ -746,6 +772,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateFastly(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateFivetran(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -961,6 +991,22 @@ func (m *Configv1ExternalConnection) contextValidateDatadog(ctx context.Context,
 				return ve.ValidateName("datadog")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("datadog")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateFastly(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Fastly != nil {
+		if err := m.Fastly.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fastly")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fastly")
 			}
 			return err
 		}
