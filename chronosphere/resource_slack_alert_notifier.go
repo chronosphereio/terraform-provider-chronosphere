@@ -141,8 +141,7 @@ func (slackAlertNotifierConverter) fromModel(
 }
 
 func (slackAlertNotifierConverter) normalize(config, server *intschema.SlackAlertNotifier) {
-	// ApiUrl is intentionally not normalized: the Config API does not redact
-	// URL fields, so a server value should always flow through as-is.
+	preserveRedactedSecret(&server.ApiUrl, config.ApiUrl)
 	preserveRedactedSecret(&server.BasicAuthPassword, config.BasicAuthPassword)
 	preserveRedactedSecret(&server.BearerToken, config.BearerToken)
 }

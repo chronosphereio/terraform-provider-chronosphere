@@ -103,6 +103,7 @@ func (webhookAlertNotifierConverter) fromModel(
 }
 
 func (webhookAlertNotifierConverter) normalize(config, server *intschema.WebhookAlertNotifier) {
+	preserveRedactedSecret(&server.Url, config.Url)
 	preserveRedactedSecret(&server.BasicAuthPassword, config.BasicAuthPassword)
 	preserveRedactedSecret(&server.BearerToken, config.BearerToken)
 }

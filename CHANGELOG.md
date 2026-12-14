@@ -25,6 +25,12 @@ Added:
   the Anthropic Admin API key that a `chronosphere_cloud_integration` with
   `provider_type = "anthropic"` references through `external_connection_slug`.
 
+Fixed:
+* Preserve the configured `api_url` of `chronosphere_slack_alert_notifier`
+  and `url` of `chronosphere_webhook_alert_notifier` during refresh when the
+  Config API returns the redaction sentinel for them, so redacting those URLs
+  does not show drift on every plan.
+
 ## v1.42.0
 
 Added:
