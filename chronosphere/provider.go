@@ -94,6 +94,7 @@ func Provider() *schema.Provider {
 		"chronosphere_servicenow_external_connection":                resourceServicenowExternalConnection(),
 		"chronosphere_github_external_connection":                    resourceGithubExternalConnection(),
 		"chronosphere_anthropic_external_connection":                 resourceAnthropicExternalConnection(),
+		"chronosphere_gitlab_external_connection":                    resourceGitlabExternalConnection(),
 		"chronosphere_command_center_group":                          resourceCommandCenterGroup(),
 		"chronosphere_metric_name_active_series_limit":               resourceMetricNameActiveSeriesLimit(),
 		"chronosphere_metric_name_default_active_series_limit":       resourceMetricNameDefaultActiveSeriesLimit(),
