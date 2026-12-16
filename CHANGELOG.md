@@ -31,6 +31,9 @@ Added:
   holds the Temporal Cloud API key that a `chronosphere_cloud_integration` with
   `provider_type = "temporal_cloud"` references through
   `external_connection_slug`.
+* Add the `chronosphere_fastly_external_connection` resource, which holds the
+  Fastly API token that a `chronosphere_cloud_integration` with
+  `provider_type = "fastly"` references through `external_connection_slug`.
 
 Fixed:
 * Preserve the configured `api_url` of `chronosphere_slack_alert_notifier`
