@@ -2,6 +2,8 @@
 
 ## UNRELEASED
 
+## v1.43.0
+
 Added:
 * Add the `chronosphere_vercel_external_connection` resource, which holds the
   Vercel access token that a `chronosphere_cloud_integration` with
