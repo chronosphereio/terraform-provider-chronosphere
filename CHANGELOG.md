@@ -2,6 +2,13 @@
 
 ## UNRELEASED
 
+Fixed:
+* Let a `chronosphere_cloud_integration` plan when its
+  `external_connection_slug` references an external connection created in the
+  same apply whose `slug` is generated from its `name`. The dry run sent the
+  unknown slug as an empty string, so the plan failed with
+  `external_connection_slug must be set`.
+
 ## v1.43.0
 
 Added:

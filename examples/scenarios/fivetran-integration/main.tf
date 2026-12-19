@@ -5,8 +5,6 @@ resource "chronosphere_fivetran_external_connection" "production" {
   api_secret = "XXXXX"
 }
 
-# The Fivetran cloud integration needs its connection's slug at plan time, so
-# a connection it references in the same apply sets one.
 resource "chronosphere_fivetran_external_connection" "staging" {
   name       = "Fivetran staging"
   slug       = "fivetran-staging"

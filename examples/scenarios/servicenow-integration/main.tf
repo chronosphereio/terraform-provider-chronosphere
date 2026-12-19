@@ -6,8 +6,6 @@ resource "chronosphere_servicenow_external_connection" "production" {
   client_secret = "XXXXX"
 }
 
-# The ServiceNow cloud integration needs its connection's slug at plan time,
-# so a connection it references in the same apply sets one.
 resource "chronosphere_cloud_integration" "production" {
   name                     = "ServiceNow production"
   provider_type            = "servicenow"

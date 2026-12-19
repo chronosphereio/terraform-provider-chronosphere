@@ -1,6 +1,5 @@
-# The Fastly cloud integration needs its connection's slug at plan time, so a
-# connection it references in the same apply sets one. Each integration pins a
-# different Fastly account, since a tenant holds one integration per account.
+# Each integration pins a different Fastly account, since a tenant holds one
+# integration per account.
 resource "chronosphere_fastly_external_connection" "production" {
   name      = "Fastly production"
   slug      = "fastly-production"

@@ -46,7 +46,11 @@ func resourceCloudIntegration() *schema.Resource {
 		DeleteContext: r.DeleteContext,
 		Schema:        tfschema.CloudIntegration,
 		Description:   "Ingests metrics from a cloud provider. The provider-specific configuration is an opaque JSON object whose structure is defined by `provider_type`.",
-		CustomizeDiff: r.ValidateDryRun(&CloudIntegrationDryRunCount),
+		CustomizeDiff: r.ValidateDryRunOptions(&CloudIntegrationDryRunCount, ValidateDryRunOpts[*models.Configv1CloudIntegration]{
+			DryRunDefaults: map[string]any{
+				"external_connection_slug": dryRunUnknownRef.Slug(),
+			},
+		}),
 		Importer: &schema.ResourceImporter{
 			StateContext: schema.ImportStatePassthroughContext,
 		},

@@ -4,8 +4,6 @@ resource "chronosphere_vercel_external_connection" "production" {
   access_token = "XXXXX"
 }
 
-# The Vercel cloud integration needs its connection's slug at plan time, so
-# a connection it references in the same apply sets one.
 resource "chronosphere_vercel_external_connection" "staging" {
   name         = "Vercel staging"
   slug         = "vercel-staging"
