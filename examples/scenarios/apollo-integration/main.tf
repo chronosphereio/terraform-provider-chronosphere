@@ -4,8 +4,6 @@ resource "chronosphere_apollo_external_connection" "production" {
   api_key = "service:example-graph:XXXXX"
 }
 
-# The Apollo cloud integration needs its connection's slug at plan time, so
-# a connection it references in the same apply sets one.
 resource "chronosphere_apollo_external_connection" "staging" {
   name    = "Apollo staging"
   slug    = "apollo-staging"

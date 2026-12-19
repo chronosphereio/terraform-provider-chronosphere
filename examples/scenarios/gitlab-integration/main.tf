@@ -1,5 +1,3 @@
-# The GitLab cloud integration needs its connection's slug at plan time, so a
-# connection it references in the same apply sets one.
 resource "chronosphere_gitlab_external_connection" "production" {
   name         = "GitLab production"
   slug         = "gitlab-production"

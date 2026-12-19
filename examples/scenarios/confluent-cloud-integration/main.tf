@@ -5,8 +5,6 @@ resource "chronosphere_confluent_cloud_external_connection" "production" {
   api_key_secret = "XXXXX"
 }
 
-# The Confluent Cloud cloud integration needs its connection's slug at plan
-# time, so a connection it references in the same apply sets one.
 resource "chronosphere_confluent_cloud_external_connection" "staging" {
   name           = "Confluent Cloud staging"
   slug           = "confluent-cloud-staging"

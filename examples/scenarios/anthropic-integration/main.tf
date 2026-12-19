@@ -1,5 +1,3 @@
-# The Anthropic cloud integration needs its connection's slug at plan time, so
-# a connection it references in the same apply sets one.
 resource "chronosphere_anthropic_external_connection" "production" {
   name    = "Anthropic production"
   slug    = "anthropic-production"

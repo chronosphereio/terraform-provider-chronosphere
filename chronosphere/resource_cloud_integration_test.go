@@ -17,6 +17,10 @@ package chronosphere
 import (
 	"bytes"
 	"context"
+	"encoding/json"
+	"io"
+	"net/http"
+	"strings"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -94,6 +98,85 @@ func TestCloudIntegrationEmptyListInProviderConfigPlansClean(t *testing.T) {
 	require.NoError(t, err)
 
 	assert.True(t, diff == nil || diff.Attributes["provider_config"] == nil, "empty list should not plan a change")
+}
+
+// A connection whose slug is generated from its name has no slug until it is
+// created, so Terraform plans the integration with external_connection_slug
+// unknown.
+func TestCloudIntegrationPlansAgainstConnectionWithGeneratedSlug(t *testing.T) {
+	stubConfigAPIWithoutConnections(t)
+	dryRunsBefore := CloudIntegrationDryRunCount.Load()
+	p := NewProject(t)
+	p.Write(t, "provider_config.tf", `
+provider "chronosphere" {
+  org            = "test"
+  api_token      = "test"
+  disable_dryrun = false
+}
+`)
+	p.Write(t, "main.tf", `
+terraform {
+  required_providers {
+    chronosphere = {
+      source = "local/chronosphereio/chronosphere"
+    }
+  }
+}
+
+resource "chronosphere_anthropic_external_connection" "example" {
+  name    = "Anthropic example"
+  api_key = "example-admin-key"
+}
+
+resource "chronosphere_cloud_integration" "example" {
+  name                     = "Anthropic example"
+  provider_type            = "anthropic"
+  external_connection_slug = chronosphere_anthropic_external_connection.example.slug
+  provider_config = jsonencode({
+    organization_id = "3f2b8c1e-5a4d-4e7b-9c6a-1d2e3f4a5b6c"
+  })
+}
+`)
+	p.Init(t)
+
+	p.Plan(t)
+
+	assert.Greater(t, CloudIntegrationDryRunCount.Load(), dryRunsBefore, "the plan should still dry-run the integration")
+}
+
+// stubConfigAPIWithoutConnections answers dry runs as the Config API does on a
+// tenant with no external connections. Only an error carrying the entity
+// validation code (400008) fails a plan: the API sets it when
+// external_connection_slug is empty, and not when the slug names a connection
+// that does not exist yet.
+func stubConfigAPIWithoutConnections(t *testing.T) {
+	originalTransport := http.DefaultTransport
+	http.DefaultTransport = roundTripFunc(func(req *http.Request) (*http.Response, error) {
+		status, body := http.StatusOK, `{}`
+		if req.Method == http.MethodPost && req.URL.Path == "/api/v1/config/cloud-integrations" {
+			var create struct {
+				CloudIntegration struct {
+					ExternalConnectionSlug string `json:"external_connection_slug"`
+				} `json:"cloud_integration"`
+			}
+			if err := json.NewDecoder(req.Body).Decode(&create); err != nil {
+				return nil, err
+			}
+			status = http.StatusBadRequest
+			body = `{"message":"related entity not found (field=external_connection_slug)"}`
+			if create.CloudIntegration.ExternalConnectionSlug == "" {
+				body = `{"code":400008,"message":"Field cloud_integration.external_connection_slug must be set"}`
+			}
+		}
+		return &http.Response{
+			StatusCode: status,
+			Status:     http.StatusText(status),
+			Header:     http.Header{"Content-Type": []string{"application/json"}},
+			Body:       io.NopCloser(strings.NewReader(body)),
+			Request:    req,
+		}, nil
+	})
+	t.Cleanup(func() { http.DefaultTransport = originalTransport })
 }
 
 // The Hub exports a form with no state as an API model with an empty state.

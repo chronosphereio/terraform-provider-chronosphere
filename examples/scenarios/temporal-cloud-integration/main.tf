@@ -1,5 +1,3 @@
-# The Temporal Cloud cloud integration needs its connection's slug at plan
-# time, so a connection it references in the same apply sets one.
 resource "chronosphere_temporal_cloud_external_connection" "production" {
   name    = "Temporal Cloud production"
   slug    = "temporal-cloud-production"
